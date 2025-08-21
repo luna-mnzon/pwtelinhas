@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libertinus+Math&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main>
+        <h2>Login</h2>
+        <div class="caixaInputs">
+
+            <label for="login" class="lblogin">Login
+                <input type="text" placeholder="Digite seu Login" id="login" required>
+                <span class="erro" id="erroLogin"></span>
+            </label>
+
+
+            <label for="senha" class="lbsenha">Senha
+                <div class="senha-container">
+                    <input type="password" placeholder="Digite sua senha" id="senha" required>
+                    <span class="mostrarSenha"><i class="fas fa-eye"></i></span>
+                </div>
+                <span class="erro" id="erroSenha"></span>
+            </label>
+
+
+        </div>
+        <div class="caixaBotao">
+            <button class="botao" id="botaoEnviar">Cadastrar</button>
+
+            <a href="index.html">Não Possui conta? Cadastrar-se</a>
+        </div>
+        <p class="textoFuncionandoC"></p>
+    </main>
+
+    <script>
+        $(document).ready(function () {
+
+
+            $(".mostrarSenha").click(function () {
+                const input = $(this).siblings("input");
+                const icon = $(this).find("i");
+                if (input.attr("type") === "password") {
+                    input.attr("type", "text");
+                    icon.removeClass("fa-eye").addClass("fa-eye-slash");
+                } else {
+                    input.attr("type", "password");
+                    icon.removeClass("fa-eye-slash").addClass("fa-eye");
+                }
+            });
+
+            $("#senha").on("input", function () {
+                const senha = $(this).val();
+                let forca = 0;
+
+                if (senha.length >= 8) forca += 20;
+                if (/[A-Z]/.test(senha)) forca += 20;
+                if (/[a-z]/.test(senha)) forca += 20;
+                if (/[0-9]/.test(senha)) forca += 20;
+                if (/[!@#$%^&*(),.?":{}|<>]/.test(senha)) forca += 20;
+
+                const barra = $("#barraForca");
+                barra.css("width", forca + "%");
+
+                if (forca < 40) {
+                    barra.css("background-color", "red");
+                } else if (forca < 80) {
+                    barra.css("background-color", "orange");
+                } else {
+                    barra.css("background-color", "green");
+                }
+
+                $("#tamanho").css("color", senha.length >= 8 ? "green" : "red");
+                $("#maiuscula").css("color", /[A-Z]/.test(senha) ? "green" : "red");
+                $("#minuscula").css("color", /[a-z]/.test(senha) ? "green" : "red");
+                $("#numero").css("color", /[0-9]/.test(senha) ? "green" : "red");
+                $("#especial").css("color", /[!@#$%^&*(),.?":{}|<>]/.test(senha) ? "green" : "red");
+            });
+
+
+
+            $("#botaoEnviar").click(function () {
+
+                var login = $("#login").val();
+                var senha = $("#senha").val();
+
+                if (validarFormulario()) {
+                    $.ajax({
+                        url: "login.php",
+                        type: "POST",
+                        data: {
+                            login: $("#login").val(),
+                            senha: $("#senha").val()
+                        },
+                        dataType: "text"
+                    }).done(function (resposta) {
+                        if (resposta.trim() === "sucesso") {
+                            $("p.mensagem-status").css("color", "green").html("Login realizado com sucesso!");
+                            window.location.href = "home.php";
+                        } else {
+                            $("p.mensagem-status").css("color", "red").html("Login ou senha inválidos!");
+                        }
+                    }).fail(function () {
+                        $("p.mensagem-status").css("color", "red").html("Erro ao conectar ao servidor.");
+                    });
+                }
+            });
+
+            function validarFormulario() {
+                let valido = true;
+
+                const login = $("#login").val().trim();
+                if (login === "") {
+                    $("#erroLogin").text("Por favor, insira um login.");
+                    valido = false;
+                } else {
+                    $("#erroLogin").text("");
+                }
+
+                const senha = $("#senha").val();
+
+                const tamanhoExato = senha.length === 8;
+                const temMaiuscula = /[A-Z]/.test(senha);
+                const temMinuscula = /[a-z]/.test(senha);
+                const temNumero = /[0-9]/.test(senha);
+                const temEspecial = /[!@#$%^&*(),.?":{}|<>]/.test(senha);
+
+                if (!tamanhoExato || !temMaiuscula || !temMinuscula || !temNumero || !temEspecial) {
+                    $("#erroSenha").text("A senha deve ter exatamente 8 caracteres, letra Maiuscula, minuscula, numero e caracter.");
+                    valido = false;
+                } else {
+                    $("#erroSenha").text("");
+                }
+                return valido;
+            }
+        });
+    </script>
+</body>
+
+</html>

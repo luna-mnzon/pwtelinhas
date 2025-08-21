@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Libertinus+Math&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Libertinus Math", system-ui;
+
+}
+
+body {
+    width: 100dvw;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe6f0, #ffffff);
+    color: #4a0033;
+}
+
+
+main {
+    width: 70%;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 2rem 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(216, 27, 96, 0.1);
+    background-color: #762a7c;
+}
+
+h2 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.caixaInputs {
+    width: 100%;
+    height: 700px;
+    display: flex;
+    gap: 1.5rem;
+    position: relative;
+}
+
+.caixaBotao {
+    width: 100%;
+    width: 200px;
+    left: 740px;
+    position: relative;
+
+    display: flex;
+    justify-self: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.foto {
+    background: #ffe6f0;
+    width: 160px;
+    height: 160px;
+    overflow: hidden;
+    top: 10px;
+    box-shadow: 0 4px 12px rgba(216, 27, 96, 0.15);
+    border-radius: 5px;
+    position: absolute;
+}
+
+.fotoLabel {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+#imagemPreview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    color: #4a0033;
+    background-color: #ffe6f0;
+}
+
+.caixaInputs label {
+    display: flex;
+    flex-direction: column;
+    font-weight: 500;
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.caixaInputs label input {
+    border: 1.5px solid #ffe6f0;
+    height: 50px;
+    padding: 0 15px;
+    background-color: #ffe6f0;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    margin-top: 0.3rem;
+    color: #4a0033;
+    border-radius: 5px;
+}
+
+.caixaInputs label input:focus {
+    outline: none;
+    border-color: #9c144a;
+    background-color: #ffd6e8;
+    color: #4a0033;
+}
+
+.caixaInputs label input::placeholder {
+    font-size: 1rem;
+    color: #a65a7f;
+}
+
+.senha-container {
+    position: relative;
+}
+
+.mostrarSenha {
+    position: absolute;
+    right: 85px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #ffd6e8;
+    font-size: 1.2rem;
+}
+
+.botao {
+    padding: 15px 60px;
+    background-color: #d81b60;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(216, 27, 96, 0.5);
+}
+
+.botao:hover {
+    background-color: #9c144a;
+    box-shadow: 0 6px 20px rgba(156, 20, 74, 0.7);
+}
+
+
+.lbnome {
+    position: absolute;
+    width: 420px;
+    left: 210px;
+}
+
+.lblogin {
+    position: absolute;
+    width: 420px;
+    top: 100px;
+    left: 210px;
+}
+
+.lbemail {
+    position: absolute;
+    width: 732px;
+    top: 195px;
+    left: 210px;
+}
+
+.lbtelefone {
+    position: absolute;
+    width: 732px;
+    top: 290px;
+    left: 210px;
+}
+
+.lbsenha {
+    position: absolute;
+    width: 420px;
+    left: 650px;
+    top: 0;
+}
+
+.lbconfisenha {
+    position: absolute;
+    width: 420px;
+    left: 650px;
+    top: 100px;
+}
+
+
+
+.erro{
+    color: red;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#erroSenha{
+    width: 300px;
+}
+
+.caixaBotao a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 20px;
+}

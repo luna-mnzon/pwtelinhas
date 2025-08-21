@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro Contato</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libertinus+Math&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main>
+        <h2>Cadastro</h2>
+        <div class="caixaInputs">
+            <div class="foto">
+                <label for="imagemInput" class="fotoLabel">
+                    <img id="imagemPreview"
+                        src="imgs/Logo.png"
+                        alt="Preview da foto">
+                </label>
+                <input type="file" id="imagemInput" accept="image/*" style="display: none;">
+            </div>
+
+            <label for="nome" class="lbnome">Nome
+                <input type="text" placeholder="Digite seu nome" id="nome" required>
+                <span class="erro" id="erroNome"></span>
+            </label>
+
+            <label for="login" class="lblogin">Login
+                <input type="text" placeholder="Digite seu Login" id="login" required>
+                <span class="erro" id="erroLogin"></span>
+            </label>
+
+            <label for="email" class="lbemail">E-mail
+                <input type="email" placeholder="Digite seu e-mail" id="email" required>
+                <span class="erro" id="erroEmail"></span>
+            </label>
+
+            <label for="telefone" class="lbtelefone">Telefone
+                <input type="tel" placeholder="Digite seu telefone" id="telefone" required>
+                <span class="erro" id="erroTelefone"></span>
+            </label>
+
+            <label for="senha" class="lbsenha">Senha
+                <div class="senha-container">
+                    <input type="password" placeholder="Digite sua senha" id="senha" required>
+                    <span class="mostrarSenha"><i class="fas fa-eye"></i></span>
+                </div>
+                <span class="erro" id="erroSenha"></span>
+            </label>
+
+            <label for="confirmarSenha" class="lbconfisenha">Confirmação de senha
+                <div class="senha-container">
+                    <input type="password" placeholder="confirme sua senha" id="confirmarSenha" required>
+                    <span class="mostrarSenha"><i class="fas fa-eye"></i></span>
+                </div>
+                <span class="erro" id="erroConfirmarSenha"></span>
+            </label>
+        </div>
+        <div class="caixaBotao">
+            <button class="botao" id="botaoEnviar">Cadastrar</button>
+                 <a href="login.html">ja possui conta? Logar</a>
+        </div>
+        <p class="textoFuncionandoC"></p>
+    </main>
+
+    <script>
+        $(document).ready(function () {
+            $("#imagemInput").change(function () {
+                if (this.files && this.files[0]) {
+                    var reader = new FileReader();
+                    reader.onload = function (e) {
+                        $('#imagemPreview').attr('src', e.target.result);
+                    }
+                    reader.readAsDataURL(this.files[0]);
+                }
+            });
+
+            $(".mostrarSenha").click(function () {
+                const input = $(this).siblings("input");
+                const icon = $(this).find("i");
+                if (input.attr("type") === "password") {
+                    input.attr("type", "text");
+                    icon.removeClass("fa-eye").addClass("fa-eye-slash");
+                } else {
+                    input.attr("type", "password");
+                    icon.removeClass("fa-eye-slash").addClass("fa-eye");
+                }
+            });
+
+            $("#senha").on("input", function () {
+                const senha = $(this).val();
+                let forca = 0;
+
+                if (senha.length >= 8) forca += 20;
+                if (/[A-Z]/.test(senha)) forca += 20;
+                if (/[a-z]/.test(senha)) forca += 20;
+                if (/[0-9]/.test(senha)) forca += 20;
+                if (/[!@#$%^&*(),.?":{}|<>]/.test(senha)) forca += 20;
+
+                const barra = $("#barraForca");
+                barra.css("width", forca + "%");
+
+                if (forca < 40) {
+                    barra.css("background-color", "red");
+                } else if (forca < 80) {
+                    barra.css("background-color", "orange");
+                } else {
+                    barra.css("background-color", "green");
+                }
+
+                $("#tamanho").css("color", senha.length >= 8 ? "green" : "red");
+                $("#maiuscula").css("color", /[A-Z]/.test(senha) ? "green" : "red");
+                $("#minuscula").css("color", /[a-z]/.test(senha) ? "green" : "red");
+                $("#numero").css("color", /[0-9]/.test(senha) ? "green" : "red");
+                $("#especial").css("color", /[!@#$%^&*(),.?":{}|<>]/.test(senha) ? "green" : "red");
+            });
+
+            $("#telefone").on("input", function () {
+                let value = $(this).val().replace(/\D/g, '');
+                if (value.length > 2) {
+                    value = `(${value.substring(0, 2)}) ${value.substring(2)}`;
+                }
+                if (value.length > 10) {
+                    value = `${value.substring(0, 10)}-${value.substring(10, 14)}`;
+                }
+                $(this).val(value);
+            });
+
+            $("#botaoEnviar").click(function () {
+                var nome = $("#nome").val();
+                var login = $("#login").val();
+                var email = $("#email").val();
+                var telefone = $("#telefone").val();
+                var senha = $("#senha").val();
+                var confirmarSenha = $("#confirmarSenha").val();
+                var foto = "";
+                if (validarFormulario()) {
+                    $.ajax({
+                        url: "insert.php",
+                        type: "POST",
+                        data: {
+                            campo1: nome,
+                            campo2: login,
+                            campo3: senha,
+                            campo4: email,
+                            campo5: telefone,
+                            campo6: foto
+                        },
+                        dataType: "html"
+                    }).done(function (resposta) {
+                        alert(resposta)
+                        $("p.textoFuncionandoC").html(resposta);
+                    }).fail(function (jqXHR, textStatus, errorThrown) {
+                        console.log("Request failed: " + textStatus + " - " + errorThrown);
+                        $("p.textoFuncionandoC").html("Erro ao enviar dados.");
+                    }).always(function () {
+                        console.log("completou");
+                    });
+                }
+            });
+
+            function validarFormulario() {
+                let valido = true;
+
+                const nome = $("#nome").val().trim();
+                if (nome === "") {
+                    $("#erroNome").text("Por favor, insira seu nome.");
+                    valido = false;
+                } else {
+                    $("#erroNome").text("");
+                }
+
+                const login = $("#login").val().trim();
+                if (login === "") {
+                    $("#erroLogin").text("Por favor, insira um login.");
+                    valido = false;
+                } else {
+                    $("#erroLogin").text("");
+                }
+
+                const email = $("#email").val().trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    $("#erroEmail").text("Por favor, insira um e-mail válido.");
+                    valido = false;
+                } else {
+                    $("#erroEmail").text("");
+                }
+
+                const telefone = $("#telefone").val().replace(/\D/g, '');
+                if (telefone.length < 10) {
+                    $("#erroTelefone").text("Por favor, insira um telefone válido (com DDD).");
+                    valido = false;
+                } else {
+                    $("#erroTelefone").text("");
+                }
+
+                const senha = $("#senha").val();
+                const confirmarSenha = $("#confirmarSenha").val();
+
+                const tamanhoExato = senha.length === 8;
+                const temMaiuscula = /[A-Z]/.test(senha);
+                const temMinuscula = /[a-z]/.test(senha);
+                const temNumero = /[0-9]/.test(senha);
+                const temEspecial = /[!@#$%^&*(),.?":{}|<>]/.test(senha);
+
+                if (!tamanhoExato || !temMaiuscula || !temMinuscula || !temNumero || !temEspecial) {
+                    $("#erroSenha").text("A senha deve ter exatamente 8 caracteres, letra Maiuscula, minuscula, numero e caracter.");
+                    valido = false;
+                } else {
+                    $("#erroSenha").text("");
+                }
+
+                if (senha !== confirmarSenha) {
+                    $("#erroConfirmarSenha").text("As senhas não coincidem.");
+                    valido = false;
+                } else {
+                    $("#erroConfirmarSenha").text("");
+                }
+
+                return valido;
+            }
+        });
+    </script>
+</body>
+
+</html>
